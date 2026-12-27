@@ -22,21 +22,9 @@
 * {
   box-sizing: border-box;
 }
-body {
-  margin: 0;
-
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 16px;
-
-  /* Fondo teal + glow */
-}
-
 .app {
-  width: min(980px, 100%);
+  margin: clamp(12px, 4vw, 30px) auto;
+  width: min(980px, 94%);
 }
 
 .panel {
@@ -393,9 +381,6 @@ header,
   display: none;
 }
 @media (max-width: 540px) {
-  body {
-    padding: 12px 8px;
-  }
   .viewer {
     padding: 8px;
   }

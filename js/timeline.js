@@ -232,12 +232,14 @@ function openModal() {
   modalBackdrop.style.display = "flex";
   modalBackdrop.setAttribute("aria-hidden", "false");
   document.querySelector(".app").inert = true;
+  document.querySelector(".nav").inert = true;
   closeModalBtn.focus();
   burst();
 }
 function closeModal() {
   modalBackdrop.style.display = "none";
   document.querySelector(".app").inert = false;
+  document.querySelector(".nav").inert = false;
   askBtn.focus();
   modalBackdrop.setAttribute("aria-hidden", "true");
 }
