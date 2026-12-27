@@ -1,633 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9 Meses Juntos — Para Isabelita ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #021111;
-      --bg-teal: #052625;
-      --card-bg: rgba(9, 44, 43, 0.72);
-      --card-border: rgba(232, 201, 122, 0.24);
-      --gold: #e8c97a;
-      --gold-soft: rgba(232, 201, 122, 0.14);
-      --mint: #7ef2d4;
-      --text-main: #f4fbf9;
-      --text-muted: #a7c7c2;
-      --rose: #ff7b9c;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9 Meses Juntos — Para Isabelita ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+    <script defer src="./js/index.js"></script>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="./kisses.html">Inicio</a>
+      <a href="./flowers.html">Flores</a>
+      <a href="./timeline.html">Línea de Tiempo</a>
+      <a href="./arjona.html">Arjona</a>
+      <a href="./index.html" aria-current="page">9 Meses ❤️</a>
+      <a href="https://belas-birthday.vercel.app/">Belas Birthday 🎉🎉</a>
+      <a href="https://belas-birthday.vercel.app/invite/1a7f5344-a6a1-48c5-9015-e6c10624f9cd"
+        >Belas Birthday - Enviar 📨</a
+      >
+      <a href="https://belas-birthday.vercel.app/admin/6c96eb48-8c2f-45a3-89f9-8e419dbd9d4f"
+        >De parte de todos los que te amamos!</a
+      >
+    </nav>
+    <canvas id="fx-canvas"></canvas>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <main class="container">
+      <header class="hero">
+        <div class="badge">✨ Edición Especial • 9 Meses</div>
+        <h1>Nueve mesese eligiéndonosssss</h1>
+        <p>
+          Cada detalle de esta página guarda lo bonito que hemos construido juntos, las rutas y todo lo
+          que aún nos falta por vivir.
+        </p>
+      </header>
 
-    body {
-      min-height: 100vh;
-      font-family: 'Outfit', sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 15% 12%, rgba(0, 140, 134, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(232, 201, 122, 0.14), transparent 45%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-teal) 55%, #021616 100%);
-      overflow-x: hidden;
-      padding-bottom: 5rem;
-    }
-
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem 0.85rem;
-      padding: 0.9rem 1.25rem;
-      background: rgba(2, 17, 17, 0.78);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(232, 201, 122, 0.16);
-    }
-
-    .nav a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: all 0.25s ease;
-    }
-
-    .nav a:hover {
-      color: var(--text-main);
-      border-color: rgba(232, 201, 122, 0.3);
-      background: rgba(232, 201, 122, 0.08);
-    }
-
-    .nav a.active {
-      color: #041918;
-      background: linear-gradient(135deg, var(--gold), #f6e0a3);
-      font-weight: 600;
-      box-shadow: 0 0 20px rgba(232, 201, 122, 0.35);
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 0;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 1.5rem 0 2.5rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.38rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(232, 201, 122, 0.35);
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.2rem, 6vw, 3.6rem);
-      line-height: 1.12;
-      font-weight: 700;
-      margin-bottom: 0.9rem;
-      background: linear-gradient(120deg, #ffffff 15%, var(--gold) 65%, var(--mint) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.65;
-    }
-
-    /* Contador */
-    .counter-box {
-      margin: 2rem auto 3rem;
-      padding: 1.6rem 1.25rem;
-      border-radius: 24px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .counter-title {
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--gold);
-      margin-bottom: 1.15rem;
-      letter-spacing: 0.04em;
-    }
-
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-
-    .time-card {
-      background: rgba(2, 20, 20, 0.72);
-      border: 1px solid rgba(232, 201, 122, 0.18);
-      border-radius: 16px;
-      padding: 1rem 0.5rem;
-      text-align: center;
-    }
-
-    .time-num {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 700;
-      color: var(--gold);
-      display: block;
-    }
-
-    .time-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 0.2rem;
-    }
-
-    /* Carta interactiva */
-    .section-heading {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.55rem, 3.5vw, 2.15rem);
-      margin-bottom: 1.15rem;
-      color: var(--text-main);
-    }
-
-    .letter-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 1.75rem;
-      margin-bottom: 3rem;
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .letter-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(232, 201, 122, 0.55);
-    }
-
-    .letter-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .letter-header h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-    }
-
-    .letter-hint {
-      font-size: 0.82rem;
-      color: var(--mint);
-      background: rgba(126, 242, 212, 0.12);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .letter-body {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.55s ease, opacity 0.45s ease, margin-top 0.45s ease;
-      line-height: 1.75;
-      color: var(--text-main);
-    }
-
-    .letter-card.open .letter-body {
-      max-height: 900px;
-      opacity: 1;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(232, 201, 122, 0.18);
-    }
-
-    .letter-body p + p {
-      margin-top: 0.9rem;
-    }
-
-    /* Galería de recuerdos */
-    .memories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 3rem;
-    }
-
-    .memory-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .memory-thumb {
-      height: 185px;
-      background: linear-gradient(135deg, rgba(0, 128, 120, 0.35), rgba(232, 201, 122, 0.18));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
-      text-align: center;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .memory-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      padding: 0.45rem;
-    }
-
-    .memory-content {
-      padding: 1.15rem;
-      flex: 1;
-    }
-
-    .memory-tag {
-      font-size: 0.75rem;
-      color: var(--mint);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .memory-content h4 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
-      margin-bottom: 0.45rem;
-      color: var(--gold);
-    }
-
-    .memory-content p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Ticket sorpresa */
-    .ticket {
-      background: linear-gradient(135deg, rgba(14, 62, 60, 0.9), rgba(6, 31, 30, 0.95));
-      border: 1.5px dashed var(--gold);
-      border-radius: 24px;
-      padding: 1.75rem;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
-    }
-
-    .ticket-eyebrow {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .ticket h3 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.45rem, 3.5vw, 2rem);
-      margin-bottom: 0.65rem;
-    }
-
-    .ticket p {
-      color: var(--text-muted);
-      max-width: 540px;
-      margin: 0 auto 1.35rem;
-      line-height: 1.6;
-    }
-
-    .btn-gold {
-      border: none;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.78rem 1.5rem;
-      border-radius: 999px;
-      color: #041918;
-      background: linear-gradient(135deg, var(--gold), #f6e0a3);
-      box-shadow: 0 8px 24px rgba(232, 201, 122, 0.32);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(232, 201, 122, 0.45);
-    }
-
-    .redeem-msg {
-      margin-top: 1rem;
-      font-weight: 500;
-      color: var(--mint);
-      min-height: 1.4rem;
-    }
-
-    @media (max-width: 600px) {
-      .counter-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .letter-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="fx-canvas"></canvas>
-
-  <nav class="nav" aria-label="Navegación principal">
-    <a href="./kisses.html">Inicio</a>
-    <a href="./flowers.html">Flores</a>
-    <a href="./timeline.html">Línea de Tiempo</a>
-    <a href="./arjona.html">Arjona</a>
-    <a href="./index.html" class="active">9 Meses ❤️</a>
-    <a href="https://belas-birthday.vercel.app/">Belas Birthday 🎉🎉</a>
-    <a href="https://belas-birthday.vercel.app/invite/1a7f5344-a6a1-48c5-9015-e6c10624f9cd">Belas Birthday - Enviar 📨</a>
-    <a href="https://belas-birthday.vercel.app/admin/6c96eb48-8c2f-45a3-89f9-8e419dbd9d4f">De parte de todos los que te amamos!</a>
-  </nav>
-
-  <main class="container">
-    <header class="hero">
-      <div class="badge">✨ Edición Especial • 9 Meses</div>
-      <h1>Nueve mesese eligiéndonosssss</h1>
-      <p>
-        Cada detalle de esta página guarda lo bonito que hemos construido juntos,
-        las rutas y todo lo que aún nos falta por vivir.
-      </p>
-    </header>
-
-    <section class="counter-box" aria-label="Contador de tiempo juntos">
-      <div class="counter-title"></div>
-      <div class="counter-grid">
-        <div class="time-card">
-          <span class="time-num" id="days">0</span>
-          <span class="time-label">Días</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="hours">00</span>
-          <span class="time-label">Horas</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="minutes">00</span>
-          <span class="time-label">Minutos</span>
-        </div>
-        <div class="time-card">
-          <span class="time-num" id="seconds">00</span>
-          <span class="time-label">Segundos</span>
-        </div>
-      </div>
-    </section>
-
-    <section aria-label="Carta de 9 meses">
-      <h2 class="section-heading">Una carta para abrir hoy</h2>
-      <article class="letter-card" id="letterCard" onclick="toggleLetter()">
-        <div class="letter-header">
-          <h3>Para Isabelita — Feliz noveno mes</h3>
-          <span class="letter-hint" id="letterHint">Toca para leer 💌</span>
-        </div>
-        <div class="letter-body">
-          <p>
-            Hoy celebramos nueve meses de compartir días buenos, días agitados, planes espontáneos, planes super elaborados, pero sobre todo 
-            ese amor que sentimos y esa calma tan nuestra de cuando estamos juntos :D.
-          </p>
-          <p>
-            Gracias por ser hogar, por tu forma de hacer más tranquilos los días, por ser mi refugio y mi respaldo,
-            por acompañarme en estas nuevas etapas de mi vida. Me siento muy feliz porque se que tu estas ahi conmigo, y yo estoy ahi contigo.
-            
-          </p>
-          <p>
-            Por estos nueve meses y por todos los que vienen! . Te amo muchísimo, isabelita. ❤️
-          </p>
-        </div>
-      </article>
-    </section>
-
-    <section aria-label="Momentos destacados">
-      <h2 class="section-heading">Capítulos de estos 9 meses</h2>
-      <div class="memories-grid">
-        <article class="memory-card">
-          <div class="memory-thumb">
-            <!-- Reemplaza el texto por: <img src="./src/tu-foto-1.jpg" alt="Recuerdo 1" /> -->
-            <span><img src="./src/fotos_9meses/amaga.jpg" alt="Recuerdo1"></span>
+      <section class="counter-box" aria-label="Contador de tiempo juntos">
+        <div class="counter-title"></div>
+        <div class="counter-grid">
+          <div class="time-card">
+            <span class="time-num" id="days">0</span>
+            <span class="time-label">Días</span>
           </div>
-          <div class="memory-content">
-            <span class="memory-tag">Recuerdo #1</span>
-            <h4>Rutas y escapadas</h4>
+          <div class="time-card">
+            <span class="time-num" id="hours">00</span>
+            <span class="time-label">Horas</span>
+          </div>
+          <div class="time-card">
+            <span class="time-num" id="minutes">00</span>
+            <span class="time-label">Minutos</span>
+          </div>
+          <div class="time-card">
+            <span class="time-num" id="seconds">00</span>
+            <span class="time-label">Segundos</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Carta de 9 meses">
+        <h2 class="section-heading">Una carta para abrir hoy</h2>
+        <article class="letter-card" id="letterCard">
+          <div class="letter-header">
+            <h3>Para Isabelita — Feliz noveno mes</h3>
+            <button
+              type="button"
+              class="letter-hint"
+              aria-controls="letterBody"
+              aria-expanded="false"
+              id="letterHint"
+            >
+              Toca para leer 💌
+            </button>
+          </div>
+          <div class="letter-body" id="letterBody" hidden>
             <p>
-              Puebleada Promax con Fede en Amagá y Venecia.
+              Hoy celebramos nueve meses de compartir días buenos, días agitados, planes espontáneos,
+              planes super elaborados, pero sobre todo ese amor que sentimos y esa calma tan nuestra de
+              cuando estamos juntos :D.
             </p>
+            <p>
+              Gracias por ser hogar, por tu forma de hacer más tranquilos los días, por ser mi refugio y
+              mi respaldo, por acompañarme en estas nuevas etapas de mi vida. Me siento muy feliz porque
+              se que tu estas ahi conmigo, y yo estoy ahi contigo.
+            </p>
+            <p>Por estos nueve meses y por todos los que vienen! . Te amo muchísimo, isabelita. ❤️</p>
           </div>
         </article>
+      </section>
 
-        <article class="memory-card">
-          <div class="memory-thumb">
-            <!-- Reemplaza el texto por: <img src="./src/tu-foto-2.jpg" alt="Recuerdo 2" /> -->
-            <span><img src="./src/fotos_9meses/argentina.png" alt="Recuerdo1"></span>
-          </div>
-          <div class="memory-content">
-            <span class="memory-tag">Recuerdo #2</span>
-            <h4>Nuestro primer viaje internacional juntos</h4>
-            <p>
-              Nuestro primer viaje internacional! Del que hablamos en nuestra primera salida como el pais soñado.
-            </p>
-          </div>
-        </article>
+      <section aria-label="Momentos destacados">
+        <h2 class="section-heading">Capítulos de estos 9 meses</h2>
+        <div class="memories-grid">
+          <article class="memory-card">
+            <div class="memory-thumb">
+              <!-- Reemplaza el texto por: <img src="./src/tu-foto-1.jpg" alt="Recuerdo 1" /> -->
+              <span><img src="./src/fotos_9meses/amaga.jpg" alt="Recuerdo1" /></span>
+            </div>
+            <div class="memory-content">
+              <span class="memory-tag">Recuerdo #1</span>
+              <h4>Rutas y escapadas</h4>
+              <p>Puebleada Promax con Fede en Amagá y Venecia.</p>
+            </div>
+          </article>
 
-        <article class="memory-card">
-          <div class="memory-thumb">
-            <!-- Reemplaza el texto por: <img src="./src/tu-foto-3.jpg" alt="Recuerdo 3" /> -->
-            <span><img src="./src/fotos_9meses/vque.jpg" alt="Recuerdo1"></span>
-          </div>
-          <div class="memory-content">
-            <span class="memory-tag">Recuerdo #3</span>
-            <h4>Una celebración inusual</h4>
-            <p>
-              No es por desearle el mal a nadie, pero que fresquito y que rico supieron esas mandingas jijiji.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
+          <article class="memory-card">
+            <div class="memory-thumb">
+              <!-- Reemplaza el texto por: <img src="./src/tu-foto-2.jpg" alt="Recuerdo 2" /> -->
+              <span><img src="./src/fotos_9meses/argentina.png" alt="Recuerdo1" /></span>
+            </div>
+            <div class="memory-content">
+              <span class="memory-tag">Recuerdo #2</span>
+              <h4>Nuestro primer viaje internacional juntos</h4>
+              <p>
+                Nuestro primer viaje internacional! Del que hablamos en nuestra primera salida como el
+                pais soñado.
+              </p>
+            </div>
+          </article>
 
-    <section class="ticket" aria-label="Vale especial de 9 meses">
-      <div class="ticket-eyebrow">🎟️ Vale Oficial • 9 Meses</div>
-      <h3>Cita especial</h3>
-      <p>
-        Que esos 9 meses sean el pretexto perfecto para celebrar!
-      </p>
-      <button type="button" class="btn-gold" id="redeemBtn" onclick="redeemTicket()">
-        Canjear vale de 9 meses ✨
-      </button>
-      <div class="redeem-msg" id="redeemMsg"></div>
-    </section>
-  </main>
+          <article class="memory-card">
+            <div class="memory-thumb">
+              <!-- Reemplaza el texto por: <img src="./src/tu-foto-3.jpg" alt="Recuerdo 3" /> -->
+              <span><img src="./src/fotos_9meses/vque.jpg" alt="Recuerdo1" /></span>
+            </div>
+            <div class="memory-content">
+              <span class="memory-tag">Recuerdo #3</span>
+              <h4>Una celebración inusual</h4>
+              <p>
+                No es por desearle el mal a nadie, pero que fresquito y que rico supieron esas mandingas
+                jijiji.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-  <script>
-    // 1. AJUSTA ESTA FECHA AL INICIO DE SU RELACIÓN (Año, Mes-1, Día, Hora, Minuto)
-    const START_DATE = new Date(2026, 2, 2, 0, 0, 0);
-
-    function updateCounter() {
-      const now = new Date();
-      const diff = Math.max(0, now - START_DATE);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('days').textContent = days;
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-    }
-
-    updateCounter();
-    setInterval(updateCounter, 1000);
-
-    // 2. Carta interactiva
-    function toggleLetter() {
-      const card = document.getElementById('letterCard');
-      const hint = document.getElementById('letterHint');
-      card.classList.toggle('open');
-      hint.textContent = card.classList.contains('open') ? 'Toca para cerrar 💌' : 'Toca para leer 💌';
-      if (card.classList.contains('open')) {
-        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
-      }
-    }
-
-    // 3. Canje del vale
-    function redeemTicket() {
-      const msg = document.getElementById('redeemMsg');
-      const btn = document.getElementById('redeemBtn');
-      msg.textContent = '¡Vale canjeado! Nos vemos este (Confirmar planes con isabelitaaaa) ❤️';
-      btn.textContent = 'Vale canjeado ✓';
-      spawnBurst(window.innerWidth / 2, window.innerHeight * 0.75, 34);
-    }
-
-    // 4. Partículas doradas y corazones suaves
-    const canvas = document.getElementById('fx-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-      constructor(x, y, isHeart = false) {
-        this.x = x ?? Math.random() * canvas.width;
-        this.y = y ?? Math.random() * canvas.height;
-        this.isHeart = isHeart;
-        this.size = isHeart ? 10 + Math.random() * 8 : 1.5 + Math.random() * 2.5;
-        this.vx = (Math.random() - 0.5) * (isHeart ? 3.2 : 0.45);
-        this.vy = isHeart ? -1.5 - Math.random() * 3.2 : -0.25 - Math.random() * 0.55;
-        this.alpha = 0.85;
-        this.decay = isHeart ? 0.012 + Math.random() * 0.01 : 0.002;
-        this.color = isHeart ? '#ff7b9c' : '#e8c97a';
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= this.decay;
-        if (!this.isHeart && (this.y < -10 || this.alpha <= 0)) {
-          this.x = Math.random() * canvas.width;
-          this.y = canvas.height + 10;
-          this.alpha = 0.45 + Math.random() * 0.4;
-        }
-      }
-
-      draw() {
-        if (this.alpha <= 0) return;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, this.alpha);
-        if (this.isHeart) {
-          ctx.font = `${this.size}px sans-serif`;
-          ctx.fillText('❤️', this.x, this.y);
-        } else {
-          ctx.fillStyle = this.color;
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-    }
-
-    for (let i = 0; i < 42; i++) {
-      particles.push(new Particle(null, null, false));
-    }
-
-    function spawnBurst(x, y, count = 20) {
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle(x, y, true));
-      }
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.isHeart ? p.alpha > 0 : true);
-      for (const p of particles) {
-        p.update();
-        p.draw();
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
-</body>
+      <section class="ticket" aria-label="Vale especial de 9 meses">
+        <div class="ticket-eyebrow">🎟️ Vale Oficial • 9 Meses</div>
+        <h3>Cita especial</h3>
+        <p>Que esos 9 meses sean el pretexto perfecto para celebrar!</p>
+        <button type="button" class="btn-gold" id="redeemBtn">Canjear vale de 9 meses ✨</button>
+        <div class="redeem-msg" id="redeemMsg"></div>
+      </section>
+    </main>
+  </body>
 </html>

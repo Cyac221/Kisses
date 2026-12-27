@@ -1,0 +1,352 @@
+:root {
+  --bg-deep: #021111;
+  --bg-teal: #052625;
+  --card-bg: rgba(9, 44, 43, 0.72);
+  --card-border: rgba(232, 201, 122, 0.24);
+  --gold: #e8c97a;
+  --gold-soft: rgba(232, 201, 122, 0.14);
+  --mint: #7ef2d4;
+  --text-main: #f4fbf9;
+  --text-muted: #a7c7c2;
+  --rose: #ff7b9c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+
+  color: var(--text-main);
+
+  overflow-x: hidden;
+  padding-bottom: 5rem;
+}
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(232, 201, 122, 0.35);
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.12;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  background: linear-gradient(120deg, #ffffff 15%, var(--gold) 65%, var(--mint) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* Contador */
+.counter-box {
+  margin: 2rem auto 3rem;
+  padding: 1.6rem 1.25rem;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.counter-title {
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--gold);
+  margin-bottom: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.time-card {
+  background: rgba(2, 20, 20, 0.72);
+  border: 1px solid rgba(232, 201, 122, 0.18);
+  border-radius: 16px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.time-num {
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+
+.time-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+
+/* Carta interactiva */
+.section-heading {
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+  margin-bottom: 1.15rem;
+  color: var(--text-main);
+}
+
+.letter-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  margin-bottom: 3rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.letter-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 201, 122, 0.55);
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.letter-header h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.35rem;
+  color: var(--gold);
+}
+
+.letter-hint {
+  font-size: 0.82rem;
+  color: var(--mint);
+  background: rgba(126, 242, 212, 0.12);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.letter-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.55s ease,
+    opacity 0.45s ease,
+    margin-top 0.45s ease;
+  line-height: 1.75;
+  color: var(--text-main);
+}
+
+.letter-card.open .letter-body {
+  max-height: none;
+  opacity: 1;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(232, 201, 122, 0.18);
+}
+
+.letter-body p + p {
+  margin-top: 0.9rem;
+}
+
+/* Galería de recuerdos */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.memory-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-thumb {
+  height: 185px;
+  background: linear-gradient(135deg, rgba(0, 128, 120, 0.35), rgba(232, 201, 122, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.memory-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 0.45rem;
+}
+
+.memory-content {
+  padding: 1.15rem;
+  flex: 1;
+}
+
+.memory-tag {
+  font-size: 0.75rem;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.memory-content h4 {
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+  color: var(--gold);
+}
+
+.memory-content p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Ticket sorpresa */
+.ticket {
+  background: linear-gradient(135deg, rgba(14, 62, 60, 0.9), rgba(6, 31, 30, 0.95));
+  border: 1.5px dashed var(--gold);
+  border-radius: 24px;
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+}
+
+.ticket-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.ticket h3 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+  margin-bottom: 0.65rem;
+}
+
+.ticket p {
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto 1.35rem;
+  line-height: 1.6;
+}
+
+.btn-gold {
+  border: none;
+  cursor: pointer;
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.78rem 1.5rem;
+  border-radius: 999px;
+  color: #041918;
+  background: linear-gradient(135deg, var(--gold), #f6e0a3);
+  box-shadow: 0 8px 24px rgba(232, 201, 122, 0.32);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(232, 201, 122, 0.45);
+}
+
+.redeem-msg {
+  margin-top: 1rem;
+  font-weight: 500;
+  color: var(--mint);
+  min-height: 1.4rem;
+}
+
+@media (max-width: 600px) {
+  .counter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .letter-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.letter-hint {
+  font-family: inherit;
+  cursor: pointer;
+  white-space: normal;
+}
+.memory-thumb span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.letter-header {
+  flex-wrap: wrap;
+}
